@@ -40,10 +40,38 @@ class graph_structure:
         plt.title(title)
         plt.show()
         
-    def bfs(self, start):
-            """Breadth-First Search"""
-    def dfs(self, start): 
-        """Depth-First Search"""
+     def bfs(self, start):
+        visited = []
+        queue = deque([start])
+
+        while queue:
+            node = queue.popleft()
+            if node not in visited:
+                visited.append(node)
+                for neighbor in self.graph.get(node, []):
+                    if neighbor not in visited:
+                        queue.append(neighbor)
+
+        print("BFS Traversal:", " -> ".join(visited))
+        self.plot_graph(highlight_nodes=visited, title="BFS: ลำดับการเข้าชมโหนด")
+        return visited
+
+    def dfs(self, start):
+        visited = []
+        stack = [start]
+
+        while stack:
+            node = stack.pop()
+            if node not in visited:
+                visited.append(node)
+
+                for neighbor in reversed(self.graph.get(node, [])):
+                    if neighbor not in visited:
+                        stack.append(neighbor)
+
+        print("DFS Traversal:", " -> ".join(visited))
+        self.plot_graph(highlight_nodes=visited, title="DFS: ลำดับการเข้าชมโหนด")
+        return visited
         
 if __name__ == "__main__":
     g = graph_structure()
@@ -57,4 +85,5 @@ if __name__ == "__main__":
     g.show_graph()
 
     g.bfs('A')
+
     g.dfs('A')
